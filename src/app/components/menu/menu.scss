@@ -1,0 +1,8 @@
+.menu li:not(:first-child) {
+    border-top: 1px  var(--color-white) solid;
+    margin-bottom: 10px;
+    @media (min-width: 768px) {
+        border-top: none;
+        margin-bottom: 0;
+    }    
+}

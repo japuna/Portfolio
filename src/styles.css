@@ -1,3 +1,74 @@
 /* You can add global styles to this file, and also import other style files */
 
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import 'tailwindcss';
+@import "flowbite/src/themes/default";
+/* Minimal theme */
+@import "flowbite/src/themes/minimal";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+
+
+@theme {
+    
+  --font-league: "League Spartan", sans-serif;
+
+    --text-h1: clamp(5rem, 5vw, 6rem);
+    --text-h1--font-weight: 700;
+
+
+    --text-h2: clamp(2rem, 5vw, 4.5rem);
+    --text-h2--font-weight: bold;
+
+    --text-h3: 3rem;
+    --text-h3--font-weight: bold;
+
+    --text-h4: 2rem;
+    --text-h4--font-weight: 400;
+
+    --text-p: 1rem;
+    --text-p--font-weight: 200;
+
+
+  --color-primary: #5F2A87;
+  --color-secondary: #25B1CC;
+  --color-primary-inverse: #7E872A;
+  --color-secondary-inverse: #CC7225;
+
+  --color-purple-100: #DFD4E7;
+  --color-purple-200: #BFAACF;
+  --color-purple-300: #9F7FB7;
+  --color-purple-400: #7F559F;
+  --color-purple-600: #4D236E;
+  --color-purple-700: #3C1D54;
+  --color-purple-800: #2B163B;
+
+  --color-blue-100: #D3EFF5;
+  --color-blue-200: #a8e0eb;
+  --color-blue-300: #7CD0E1;
+  --color-blue-400: #51C0D7;
+  --color-blue-600: #1E8DA4;
+  --color-blue-700: #176A7B;
+  --color-blue-800: #0F4752;
+  
+  --color-black: #0C0C0C;
+  --color-gray-200: #E7e7e7;
+  --color-gray-300: #CECECE;
+  --color-gray-400: #9E9E9E;
+  --color-gray-500: #6D6D6D;
+  --color-gray-600: #3D3D3D;
+  --color-gray-700: #242424;
+  --color-white: #F3F3F3;
+}
+
+html, body {
+     font-family: "League Spartan", sans-serif;
+     font-style: normal;
+ }
+
+ p {
+    font-weight: normal;
+
+ }

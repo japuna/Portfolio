@@ -1,0 +1,42 @@
+@if (isLoading()) {
+
+  <div class="flex items-center justify-center h-96">
+    <p>Cargando...</p>
+  </div>
+
+}
+
+@if (carousel().length > 0) {
+<section class="carousel pointer-events-none">  
+    <div id="carousel" class="relative w-full">
+        <!-- Carousel wrapper -->
+        <div class="relative h-56 overflow-hidden rounded-base md:h-120">
+            <!-- Item 1 -->
+            <div
+                class="flex h-full transition-transform duration-700 ease-in-out"
+                [style.transform]="'translateX(-' + (currentSlide() * 100) + '%)'"
+            >
+            @for(image of carousel(); track image.id; let i = $index ) {
+                <div class="min-w-full h-full shrink-0 max-w-full">
+                    <img 
+                        [src]="image.Image"
+                        class="block w-full h-full object-cover"
+                        [class.object-top]="image.position?.toLowerCase() === 'top'"
+                        [class.object-center]="image.position?.toLowerCase() !== 'top'"
+                    >  
+                </div>
+            }
+            </div>
+        </div>
+        <div class="w-full h-full top-0 absolute bg-purple-700 opacity-60 "> </div>
+        <div class="absolute w-full h-full flex z-50 top-0 justify-center">
+            <img alt="" src="/images/logojpm.png" class=" h-[33%] mt-8" />
+        </div>
+        
+    </div>
+    <article class="curve absolute left-0 flex flex-col items-center h-full w-full z-100 -bottom-[200px] xl:-bottom-40 pt-[16%]">
+        <h1 class="text-h1 leading-10 text-white">Julio Palacios Molina</h1>
+        <h2 class="text-h3">Multimedia Engineer</h2>
+    </article>    
+</section>  
+}

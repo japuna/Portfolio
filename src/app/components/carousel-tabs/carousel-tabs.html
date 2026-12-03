@@ -1,0 +1,72 @@
+@if (isLoading()) {
+    <div class="flex items-center justify-center h-56 md:h-96">
+        <p>Loading...</p>
+    </div>
+} @else if (images().length) {
+<section class="w-full flex flex-col gap-4 py-4">
+    <div class="flex items-center gap-2 md:gap-4">
+        @if (maxSlide() > 0) {
+            <!-- Previous control (beside the slides) -->
+            <button type="button" (click)="previousSlide()" class="shrink-0 flex items-center justify-center px-2 cursor-pointer group focus:outline-none">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+                    <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
+                    <span class="sr-only">Previous</span>
+                </span>
+            </button>
+        }
+
+        <!-- Carousel viewport -->
+        <div class="relative flex-1 min-w-0 h-56 overflow-hidden md:h-96">
+            <!-- Track: 1 slide per view on mobile, DESKTOP_SLIDES from md up -->
+            <div
+                class="flex h-full transition-transform duration-700 ease-in-out"
+                [style.--desktop-slides]="desktopSlides"
+                [style.--mobile-slides]="mobileSlides"
+                [style.transform]="translate()"
+            >
+                @for (image of images(); track image.id) {
+                    <button class="h-full shrink-0 basis-[calc(100%/var(--mobile-slides))] md:basis-[calc(100%/var(--desktop-slides))] p-1 flex flex-col cursor-pointer"
+                        (click)="openPopUp(image)"
+                    >
+                        
+                        <img
+                            [src]="image.Image"
+                            [alt]="image.Name"
+                            class="block w-full flex-1 min-h-0 object-cover object-center rounded-t-base"
+                        >
+                        <p class="bg-secondary py-2 px-2 w-full text-white text-right rounded-b-base">{{image.Name}}</p>
+                    </button>
+                }
+            </div>
+        </div>
+
+        @if (maxSlide() > 0) {
+            <!-- Next control (beside the slides) -->
+            <button type="button" (click)="nextSlide()" class="shrink-0 flex items-center justify-center px-2 cursor-pointer group focus:outline-none">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+                    <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+                    <span class="sr-only">Next</span>
+                </span>
+            </button>
+        }
+    </div>
+
+    @if (maxSlide() > 0) {
+        <!-- Slider indicators (below the slides) -->
+        <div class="flex justify-center space-x-3 rtl:space-x-reverse">
+            @for (i of indicators(); track i) {
+                <button
+                    type="button"
+                    class="w-3 h-3 rounded-base cursor-pointer"
+                    [class]="currentSlide() === i ? 'bg-white' : 'bg-white/50'"
+                    [attr.aria-current]="currentSlide() === i"
+                    [attr.aria-label]="'Slide ' + (i + 1)"
+                    (click)="goToSlide(i)"
+                ></button>
+            }
+        </div>
+    }
+</section>
+}
+
+<app-pop-up [isOpen]="currentPopUp()" [option]="option()" [infoImage]="currentImage()" (close)="closePopUp()"></app-pop-up>

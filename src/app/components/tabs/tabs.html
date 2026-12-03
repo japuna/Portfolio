@@ -1,0 +1,24 @@
+
+
+<section class="w-full bg-secondary-inverse">
+    <ul class="rounded-tl-2xl rounded-tr-2xl max-w-8xl mx-auto flex flex-nowrap items-end overflow-x-auto text-[1.1rem] md:text-[1.3rem] font-medium text-center text-body w-full justify-center">
+        @for(tab of tabs(); track tab.id; let i = $index ) {
+            <li class="me-2 shrink-0">
+                <button
+                    type="button"
+                    (click)="changeTab(i)"
+                    [attr.aria-current]="activeIndex() === i ? 'true' : null"
+                    class="rounded-t-2xl inline-block p-4 cursor-pointer transition-colors whitespace-nowrap"
+                    [class]="activeIndex() === i ? 'bg-primary text-white text-[1.2rem] md:text-[1.5rem]' :  'bg-secondary text-white hover:bg-purple-400'">
+                    {{tab.Name}}
+                </button>
+            </li>
+        }    
+    </ul>
+    <article class="max-w-8xl mx-auto">
+        <app-tab-content [option]="actualOption()" ></app-tab-content>
+    </article>
+</section>
+
+
+

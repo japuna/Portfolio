@@ -1,0 +1,36 @@
+@if(infoImage()){
+
+<section id="info-popup" tabindex="-1"
+    [class]="isOpen() ? 'flex' : 'hidden'"
+    class="bg-black/90 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-200 w-full md:inset-0 h-modal md:h-full">
+  <div class="relative p-4 w-[90%] mx-auto h-full md:h-auto">
+      <div class="relative rounded-lg shadow bg-blue-800 p-8 md:py-8 md:px-16">
+          <!-- Close button (top-right corner) -->
+          <button
+              type="button"
+              (click)="close.emit()"
+              class="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-lg text-white hover:bg-secondary-inverse hover:text-text cursor-pointer focus:outline-none focus:ring-2 focus:ring-gray-300"
+          >
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 12 12M13 1 1 13"/></svg>
+              <span class="sr-only">Close</span>
+          </button>
+          <div class="flex mb-4 text-sm font-light text-gray-500 dark:text-gray-400 items-center flex-col">
+              <h2 class="text-center text-h2 font-bold text-purple-100 leading-none">{{infoImage()?.Name}}</h2>
+              <h3 class="text-center mb-4 text-h4 text-purple-100">({{infoImage()?.Technology}})</h3>
+              @if(option() !== "Animation"){
+                <img alt="" [src]="infoImage()?.Image" />
+              } @else {
+                <iframe class="w-full h-96"
+                    [title]="infoImage()?.Name"
+                    src="https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1&mute=1">
+                </iframe>
+              }
+              <p class="mt-4 text-2xl">
+                  {{infoImage()?.Description}}
+              </p>
+          </div>
+         
+      </div>
+  </div>
+</section>
+}
