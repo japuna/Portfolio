@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, DOCUMENT, inject, signal } from '@angular/core';
 import { SupabaseService } from '../../core/services/supabase';
 
 export interface Carousel {
@@ -77,6 +77,12 @@ export class CarouselComponent {
       clearInterval(this.autoPlay);
     }
   }
+
+    private document = inject(DOCUMENT);
+
+    get assetsPath(): string {
+      return this.document.querySelector('base')?.getAttribute('href') ?? '/';
+    }
 
   }
     
